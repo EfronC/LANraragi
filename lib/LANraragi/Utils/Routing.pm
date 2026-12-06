@@ -158,6 +158,8 @@ sub apply_routes {
 
     $search_api->get('/search')->to('api-search#handle_datatables');
 
+    $logged_in->get('/chapters')->to('chapters#index');
+
 }
 
 # Checks if path $path_to_test exists inside $allowed_directory.

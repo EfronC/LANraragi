@@ -344,7 +344,7 @@ export function buildThumbnailDiv(data, tagTooltip = true) {
     // The ID can be in a different field depending on the archive object...
     const id = data.arcid || data.id;
     archiveDataCache.set(id, data);
-    let reader_url = new ApiURL(`/reader?id=${id}`);
+    let reader_url = id.startsWith("TANK_") ? new ApiURL(`/chapters?id=${id}`) : new ApiURL(`/reader?id=${id}`);
     const bookmarkIcon = buildBookmarkIconElement(id, "thumbnail-bookmark-icon");
 
     const thumbSrc = id.startsWith("TANK_")
